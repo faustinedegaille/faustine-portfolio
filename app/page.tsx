@@ -53,7 +53,7 @@ export default function Home() {
             </button>
           </h1>
           <p className="text-base md:text-v-base text-muted-foreground">
-            UI/UX Designer · Digital Creative · Développeuse front-end
+            Développeuse front-end · Diplômée du BUT MMI · Basée à Compiègne
           </p>
         </header>
 

@@ -13,7 +13,7 @@ export function ProfileWidget() {
           <CardTitle className="text-xl md:text-v-title">Profil</CardTitle>
           <div className="flex items-center gap-1.5 md:gap-vs rounded-full border border-black/5 bg-white/60 px-2 md:px-3 py-0.5 md:py-1 text-sm md:text-v-sm">
             <span className="h-2 w-2 md:h-2.5 md:w-2.5 rounded-full bg-emerald-500" />
-            Disponible
+            Disponible · Compiègne
           </div>
         </div>
       </CardHeader>
@@ -33,18 +33,18 @@ export function ProfileWidget() {
           <div className="flex flex-col justify-between h-full min-w-0">
             <div className="space-y-1.5 md:space-y-vs">
               <p className="text-lg sm:text-xl md:text-v-base font-semibold leading-tight">
-                UI/UX Designer · Digital Creative
+                Développeuse front-end
                 <br />
-                <span className="font-normal text-black/60">Développeuse front-end</span>
+                <span className="font-normal text-black/60">Next.js · React · TypeScript</span>
               </p>
 
               <p className="text-xs sm:text-sm md:text-v-sm text-muted-foreground leading-snug">
-                Je conçois des expériences digitales immersives et cohérentes, mêlant UI/UX design, direction visuelle et culture digitale.
+                Diplômée du BUT MMI, je recherche un poste de développeuse front-end. Je développe des interfaces performantes avec Next.js et React, en m’appuyant sur une solide culture UI/UX.
               </p>
 
               <div className="flex flex-wrap gap-1.5 md:gap-vs pt-0.5">
                 <span className="rounded-full bg-black/5 px-2 sm:px-2.5 md:px-3 py-0.5 md:py-[0.4vh] text-xs sm:text-sm md:text-v-sm font-medium">
-                  BUT MMI · IUT de Troyes
+                  Diplômée BUT MMI · IUT de Troyes
                 </span>
               </div>
             </div>

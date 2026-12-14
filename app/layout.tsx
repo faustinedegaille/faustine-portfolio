@@ -10,8 +10,16 @@ const spaceGrotesk = Space_Grotesk({
 })
 
 export const metadata: Metadata = {
-  title: "Faustine Degaille",
-  description: "Portfolio – Développeuse front-end & web designer",
+  title: "Faustine Degaille · Développeuse front-end",
+  description:
+    "Portfolio de Faustine Degaille, développeuse front-end (Next.js, React, TypeScript) diplômée du BUT MMI. À la recherche d'un poste de développeuse front-end, basée à Compiègne.",
+  openGraph: {
+    title: "Faustine Degaille · Développeuse front-end",
+    description:
+      "Développeuse front-end diplômée du BUT MMI, à la recherche d'un poste. Basée à Compiègne.",
+    type: "website",
+    locale: "fr_FR",
+  },
 }
 
 export default function RootLayout({

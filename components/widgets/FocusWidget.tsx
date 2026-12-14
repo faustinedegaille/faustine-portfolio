@@ -84,7 +84,7 @@ export function FocusWidget({
 
       {skill === "figma" && (
         <div className="shrink-0 mx-4 md:mx-vp mb-2 rounded-xl bg-black/5 px-3 py-2 text-xs md:text-v-xs text-black/60 leading-snug">
-          Tous les projets de développement web réalisés en entreprise présents existent également sous forme de maquettes Figma et je suis la webdesigner qui les a conçues avant des les intégrer.
+          Tous les projets de développement web réalisés en entreprise présents existent également sous forme de maquettes Figma que j’ai conçues avant de les intégrer.
         </div>
       )}
       <CardContent className={`flex-1 min-h-0 flex ${skill === "influence-litteraire" || skill === "canva" ? "overflow-y-auto items-start" : "overflow-hidden items-center justify-center"}`}>
