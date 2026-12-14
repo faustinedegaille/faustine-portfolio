@@ -10,6 +10,8 @@ export type Project = {
   description: string
   tags: string[]
   link?: string
+  /** Dépôt GitHub public du code source */
+  repo?: string
   pdf?: string
   thumbnail?: string
   images?: string[]
@@ -19,56 +21,40 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "parc-des-marais",
-    title: "Parc des Marais",
+    id: "github-explorer",
+    title: "GitHub Explorer Pro",
     description:
-      "Site vitrine réalisé dans un cadre pédagogique pour présenter le Parc des Marais.",
-    tags: ["javascript", "html", "css", "ui", "responsive", "sass"],
-    thumbnail: "/projects/parc-des-marais.png",
-    images: ["/projects/parc-des-marais.png"],
+      "Plateforme d'exploration GitHub : recherche de repositories et développeurs, statistiques, tendances et favoris.",
+    tags: ["nuxt", "typescript", "sass", "api rest", "chartjs"],
+    link: "https://github-explorer-portfolio.vercel.app",
+    thumbnail: "/projects/github-explorer.png",
+    images: ["/projects/github-explorer.png"],
     details: {
       context:
-        "Projet réalisé dans le cadre de la formation MMI. Un site vitrine pour présenter le Parc des Marais, ses activités et ses informations pratiques.",
-      role: "Développeuse front-end et intégratrice. Réalisation de l'intégration complète du site à partir des maquettes.",
+        "Projet d'entraînement. Plateforme d'exploration GitHub permettant de rechercher des repositories et développeurs, consulter des statistiques détaillées, suivre les tendances et gérer une liste de favoris.",
+      role: "Développeuse front-end. Conception de l'architecture Nuxt 3, intégration de l'API GitHub via Octokit, système de design Sass et visualisations Chart.js.",
       skills:
-        "Intégration pixel-perfect depuis maquettes, animations JS custom, adaptation mobile.",
+        "Consommation multi-endpoints API GitHub, data visualization, theming dark/light.",
     },
     status: "done",
   },
   {
-    id: "bookmood",
-    title: "BookMood",
+    id: "recipe-hub",
+    title: "RecipeHub",
     description:
-      "Application de recommandation de livres basée sur l'humeur de l'utilisateur.",
-    tags: ["nuxt", "typescript", "tailwind"],
-    link: "https://bookmood-kappa.vercel.app",
-    thumbnail: "/projects/bookmood.png",
-    images: ["/projects/bookmood.png"],
+      "Application de découverte de recettes avec recherche, filtres et favoris.",
+    tags: ["next.js", "react", "typescript", "tailwind", "api rest"],
+    link: "https://recipe-app-three-pearl.vercel.app",
+    thumbnail: "/projects/recipe-app.png",
+    images: ["/projects/recipe-app.png"],
     details: {
       context:
-        "Projet réalisé sur mon temps personnel pour découvrir Nuxt.js. Une application qui recommande des livres en fonction de l'humeur sélectionnée par l'utilisateur.",
-      role: "Développeuse front-end sur ce projet. Intégration des maquettes et développement des fonctionnalités de recommandation. ",
+        "Projet d'entraînement. Application de découverte culinaire permettant de rechercher des recettes par nom ou ingrédient, de les filtrer par catégorie et de sauvegarder ses favoris.",
+      role: "Développeuse front-end. Conception de l'architecture, intégration de l'API externe et développement de l'ensemble des fonctionnalités.",
       skills:
-        "Routing dynamique, gestion d'état pour le système de recommandation, composants réutilisables.",
+        "Connexion à une API externe, custom hooks pour la gestion d'état, architecture composants.",
     },
     status: "done",
-  },
-  {
-    id: "portfolio",
-    title: "Portfolio Personnel",
-    description:
-      "Portfolio interactif présentant mes projets et compétences avec des animations fluides et un design bento.",
-    tags: ["next.js", "react", "typescript", "tailwind", "framer-motion"],
-    thumbnail: "/projects/portfolio.png",
-    images: ["/projects/portfolio.png"],
-    details: {
-      context:
-        "Projet personnel. Conception et développement de mon portfolio pour présenter mes projets, compétences et parcours dans un format bento moderne et interactif.",
-      role: "Développeuse front-end et web designer. Conception complète du design, de l'architecture et du développement.",
-      skills:
-        "Layout bento responsive, animations Framer Motion, composants dynamiques, filtrage de projets par compétence.",
-    },
-    status: "in-progress",
   },
   {
     id: "questionnaire-app",
@@ -93,24 +79,6 @@ export const projects: Project[] = [
     status: "in-progress",
   },
   {
-    id: "recipe-hub",
-    title: "RecipeHub",
-    description:
-      "Application de découverte de recettes avec recherche, filtres et favoris.",
-    tags: ["next.js", "react", "typescript", "tailwind", "api rest"],
-    link: "https://recipe-app-three-pearl.vercel.app",
-    thumbnail: "/projects/recipe-app.png",
-    images: ["/projects/recipe-app.png"],
-    details: {
-      context:
-        "Projet d'entraînement. Application de découverte culinaire permettant de rechercher des recettes par nom ou ingrédient, de les filtrer par catégorie et de sauvegarder ses favoris.",
-      role: "Développeuse front-end. Conception de l'architecture, intégration de l'API externe et développement de l'ensemble des fonctionnalités.",
-      skills:
-        "Connexion à une API externe, custom hooks pour la gestion d'état, architecture composants.",
-    },
-    status: "done",
-  },
-  {
     id: "dice-roller",
     title: "Dice Roller 3D",
     description:
@@ -129,20 +97,38 @@ export const projects: Project[] = [
     status: "done",
   },
   {
-    id: "github-explorer",
-    title: "GitHub Explorer Pro",
+    id: "portfolio",
+    title: "Portfolio Personnel",
     description:
-      "Plateforme d'exploration GitHub : recherche de repositories et développeurs, statistiques, tendances et favoris.",
-    tags: ["nuxt", "typescript", "sass", "api rest", "chartjs"],
-    link: "https://github-explorer-portfolio.vercel.app",
-    thumbnail: "/projects/github-explorer.png",
-    images: ["/projects/github-explorer.png"],
+      "Portfolio interactif présentant mes projets et compétences avec des animations fluides et un design bento.",
+    tags: ["next.js", "react", "typescript", "tailwind", "framer-motion"],
+    repo: "https://github.com/faustinedegaille/faustine-portfolio",
+    thumbnail: "/projects/portfolio.png",
+    images: ["/projects/portfolio.png"],
     details: {
       context:
-        "Projet d'entraînement. Plateforme d'exploration GitHub permettant de rechercher des repositories et développeurs, consulter des statistiques détaillées, suivre les tendances et gérer une liste de favoris.",
-      role: "Développeuse front-end. Conception de l'architecture Nuxt 3, intégration de l'API GitHub via Octokit, système de design Sass et visualisations Chart.js.",
+        "Projet personnel. Conception et développement de mon portfolio pour présenter mes projets, compétences et parcours dans un format bento moderne et interactif.",
+      role: "Développeuse front-end et web designer. Conception complète du design, de l'architecture et du développement.",
       skills:
-        "Consommation multi-endpoints API GitHub, data visualization, theming dark/light.",
+        "Layout bento responsive, animations Framer Motion, composants dynamiques, filtrage de projets par compétence.",
+    },
+    status: "in-progress",
+  },
+  {
+    id: "bookmood",
+    title: "BookMood",
+    description:
+      "Application de recommandation de livres basée sur l'humeur de l'utilisateur.",
+    tags: ["nuxt", "typescript", "tailwind"],
+    link: "https://bookmood-kappa.vercel.app",
+    thumbnail: "/projects/bookmood.png",
+    images: ["/projects/bookmood.png"],
+    details: {
+      context:
+        "Projet réalisé sur mon temps personnel pour découvrir Nuxt.js. Une application qui recommande des livres en fonction de l'humeur sélectionnée par l'utilisateur.",
+      role: "Développeuse front-end sur ce projet. Intégration des maquettes et développement des fonctionnalités de recommandation. ",
+      skills:
+        "Routing dynamique, gestion d'état pour le système de recommandation, composants réutilisables.",
     },
     status: "done",
   },
@@ -159,22 +145,6 @@ export const projects: Project[] = [
       role: "Web designer. Conception de l'identité visuelle, du design system et de l'ensemble des maquettes (desktop et responsive) avant le développement.",
       skills:
         "Design system Figma, maquettage responsive, prototypage interactif, UX/UI, composants Figma réutilisables.",
-    },
-    status: "done",
-  },
-  {
-    id: "figma-parc-des-marais",
-    title: "Parc des Marais — Maquettes Figma",
-    description:
-      "Maquettes Figma du site vitrine du Parc des Marais, réalisées dans le cadre de la formation MMI à l'IUT.",
-    tags: ["figma", "ui", "ux"],
-    pdf: "/projects/Figma%20-%20Parc%20des%20marais.pdf",
-    details: {
-      context:
-        "Réalisé dans le cadre de la formation MMI à l'IUT de Troyes. Conception des maquettes Figma du site vitrine du Parc des Marais avant l'intégration HTML/CSS/JS. Le projet couvrait l'ensemble des pages du site : accueil, activités, informations pratiques.",
-      role: "Web designer. Conception graphique complète du site, de la charte visuelle aux maquettes desktop et mobile, en passant par le prototypage des interactions.",
-      skills:
-        "Maquettage Figma, design UI responsive, prototypage, charte graphique, accessibilité visuelle.",
     },
     status: "done",
   },
