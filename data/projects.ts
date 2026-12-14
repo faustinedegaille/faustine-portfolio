@@ -179,22 +179,6 @@ export const projects: Project[] = [
     status: "done",
   },
   {
-    id: "recette-finale",
-    title: "Recette illustrée",
-    description:
-      "Illustration d'une recette de cuisine réalisée avec Adobe Illustrator dans le cadre d'un projet de cours.",
-    tags: ["adobe"],
-    pdf: "/projects/recette%20finale.pdf",
-    details: {
-      context:
-        "Projet de cours à l'IUT de Troyes. L'objectif était d'illustrer une recette de cuisine de façon graphique et soignée en utilisant Adobe Illustrator.",
-      role: "Illustratrice. Conception graphique complète de la recette, du choix des couleurs à la mise en page finale.",
-      skills:
-        "Illustration vectorielle, mise en page, Adobe Illustrator.",
-    },
-    status: "done",
-  },
-  {
     id: "figma-sonomagic",
     title: "Sonomagic — Maquettes Figma",
     description:

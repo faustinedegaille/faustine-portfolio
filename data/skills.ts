@@ -4,7 +4,6 @@ import {
   SiNuxtdotjs,
   SiTypescript,
   SiFigma,
-  SiAdobe,
   SiThreedotjs,
   SiSass,
   SiTailwindcss,
@@ -32,7 +31,6 @@ export const skills: Skill[] = [
   // Design d'interface
   { icon: SiFigma, title: "figma", label: "Figma", cta: "Voir les travaux →" },
   // Outils créatifs
-  { icon: SiAdobe, title: "adobe", label: "Adobe Suite", cta: "Voir les travaux →" },
   { icon: SiCanva, title: "canva", label: "Canva", cta: "Voir les créations →" },
   { icon: FaBookReader, title: "influence-litteraire", label: "Influence littéraire", cta: "Découvrir →" },
 ]
