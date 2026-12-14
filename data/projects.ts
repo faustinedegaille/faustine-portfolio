@@ -24,7 +24,6 @@ export const projects: Project[] = [
     description:
       "Site vitrine réalisé dans un cadre pédagogique pour présenter le Parc des Marais.",
     tags: ["javascript", "html", "css", "ui", "responsive", "sass"],
-    link: "http://mmi23g08.sae301dev.ovh/",
     thumbnail: "/projects/parc-des-marais.png",
     images: ["/projects/parc-des-marais.png"],
     details: {
@@ -42,7 +41,7 @@ export const projects: Project[] = [
     description:
       "Application de recommandation de livres basée sur l'humeur de l'utilisateur.",
     tags: ["nuxt", "typescript", "tailwind"],
-    link: "http://mmi23h04.mmi-troyes.fr/portfolio/bookmood/",
+    link: "https://bookmood-kappa.vercel.app",
     thumbnail: "/projects/bookmood.png",
     images: ["/projects/bookmood.png"],
     details: {
@@ -99,7 +98,7 @@ export const projects: Project[] = [
     description:
       "Application de découverte de recettes avec recherche, filtres et favoris.",
     tags: ["next.js", "react", "typescript", "tailwind", "api rest"],
-    link: "http://mmi23h04.mmi-troyes.fr/portfolio/recipe-app/",
+    link: "https://recipe-app-three-pearl.vercel.app",
     thumbnail: "/projects/recipe-app.png",
     images: ["/projects/recipe-app.png"],
     details: {
@@ -117,7 +116,7 @@ export const projects: Project[] = [
     description:
       "Simulateur de lancé de dés en 3D avec animations réalistes et scène interactive.",
     tags: ["typescript", "threejs", "gsap", "vite"],
-    link: "http://mmi23h04.mmi-troyes.fr/portfolio/dice-rolling/",
+    link: "https://dice-rolling-jade.vercel.app",
     thumbnail: "/projects/dice.png",
     images: ["/projects/dice.png"],
     details: {
@@ -135,7 +134,7 @@ export const projects: Project[] = [
     description:
       "Plateforme d'exploration GitHub : recherche de repositories et développeurs, statistiques, tendances et favoris.",
     tags: ["nuxt", "typescript", "sass", "api rest", "chartjs"],
-    link: "http://mmi23h04.mmi-troyes.fr/portfolio/github-explorer/",
+    link: "https://github-explorer-portfolio.vercel.app",
     thumbnail: "/projects/github-explorer.png",
     images: ["/projects/github-explorer.png"],
     details: {
