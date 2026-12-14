@@ -56,7 +56,7 @@ export function ProfileWidget() {
                 className="h-8 md:h-[3.2vh] w-full rounded-full text-sm md:text-v-sm border-0 shadow-none"
               >
                 <Link
-                  href="/projects/CV%20webdesigner.pdf"
+                  href="/projects/CV-developpeuse.pdf"
                   target="_blank"
                   rel="noreferrer"
                 >
