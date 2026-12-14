@@ -10,20 +10,18 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
-    year: "Sept. 2024 - Présent",
-    title: "Développeuse front-end en alternance",
+    year: "Sept. 2024 - Août 2026",
+    title: "Développeuse front-end (alternance)",
     location: "Altermaker · Troyes",
     description: "Conception UI/UX et développement d'un logiciel de mesure d'impact environnemental pour producteurs cidricoles.",
     type: "work",
-    current: true,
   },
   {
-    year: "2023 - Présent",
+    year: "2023 - 2026",
     title: "BUT MMI · Développement web",
     location: "IUT de Troyes",
-    description: "Formation en alternance axée sur le développement front-end et le design d'interfaces.",
+    description: "Diplôme obtenu. Parcours développement web, axé sur le front-end et le design d'interfaces.",
     type: "education",
-    current: true,
   },
   {
     year: "Été 2021 & 2022",
