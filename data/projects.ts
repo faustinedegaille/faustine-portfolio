@@ -59,7 +59,7 @@ export const projects: Project[] = [
     title: "Portfolio Personnel",
     description:
       "Portfolio interactif présentant mes projets et compétences avec des animations fluides et un design bento.",
-    tags: ["next.js", "typescript", "tailwind", "framer-motion"],
+    tags: ["next.js", "react", "typescript", "tailwind", "framer-motion"],
     thumbnail: "/projects/portfolio.png",
     images: ["/projects/portfolio.png"],
     details: {
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     title: "Application Questionnaire",
     description:
       "Application de création et gestion de questionnaires.",
-    tags: ["next.js", "typescript", "tailwind", "figma"],
+    tags: ["next.js", "react", "typescript", "tailwind", "figma"],
     thumbnail: "/projects/creation-projet.PNG",
     images: [
       "/projects/creation-projet.PNG",
@@ -98,7 +98,7 @@ export const projects: Project[] = [
     title: "RecipeHub",
     description:
       "Application de découverte de recettes avec recherche, filtres et favoris.",
-    tags: ["next.js", "typescript", "tailwind", "api rest"],
+    tags: ["next.js", "react", "typescript", "tailwind", "api rest"],
     link: "http://mmi23h04.mmi-troyes.fr/portfolio/recipe-app/",
     thumbnail: "/projects/recipe-app.png",
     images: ["/projects/recipe-app.png"],
