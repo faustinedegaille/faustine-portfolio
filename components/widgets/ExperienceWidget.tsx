@@ -28,9 +28,9 @@ export function ExperienceWidget() {
                     : "bg-gray-100 text-gray-500"
                 }`}>
                   {exp.type === "work" ? (
-                    <Briefcase className="h-3 w-3" />
+                    <Briefcase aria-hidden className="h-3 w-3" />
                   ) : (
-                    <GraduationCap className="h-3 w-3" />
+                    <GraduationCap aria-hidden className="h-3 w-3" />
                   )}
                 </div>
 
@@ -39,14 +39,14 @@ export function ExperienceWidget() {
                     <div className="min-w-0">
                       <p className="text-sm md:text-v-sm font-semibold text-black/85 leading-tight">{exp.title}</p>
                       <div className="flex items-center gap-1 mt-0.5">
-                        <MapPin className="h-2.5 w-2.5 md:h-3 md:w-3 text-black/30 shrink-0" />
-                        <p className="text-xs md:text-v-2xs text-black/50 truncate">{exp.location}</p>
+                        <MapPin aria-hidden className="h-2.5 w-2.5 md:h-3 md:w-3 text-black/30 shrink-0" />
+                        <p className="text-xs md:text-v-2xs text-black/60 truncate">{exp.location}</p>
                       </div>
                     </div>
                     <span className={`text-xs md:text-v-2xs font-medium px-1.5 md:px-2 py-0.5 rounded-full shrink-0 w-fit ${
                       exp.current
                         ? "bg-emerald-100 text-emerald-700"
-                        : "bg-black/5 text-black/40"
+                        : "bg-black/5 text-black/60"
                     }`}>
                       {exp.year}
                     </span>
@@ -57,7 +57,7 @@ export function ExperienceWidget() {
                   {exp.tags && (
                     <div className="flex flex-wrap gap-1 mt-1">
                       {exp.tags.map((tag) => (
-                        <span key={tag} className="px-1.5 py-0.5 bg-black/5 text-black/50 text-xs md:text-v-xs font-medium rounded">
+                        <span key={tag} className="px-1.5 py-0.5 bg-black/5 text-black/60 text-xs md:text-v-xs font-medium rounded">
                           {tag}
                         </span>
                       ))}

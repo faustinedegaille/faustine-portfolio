@@ -5,6 +5,8 @@ import type { Project } from "@/data/projects"
 import { useCarousel } from "@/hooks/useCarousel"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
+import { useEffect, useRef } from "react"
+import { SiGithub } from "react-icons/si"
 import { ProjectDetailsGrid } from "./ProjectDetailsGrid"
 
 export function ImageSlider({
@@ -16,6 +18,23 @@ export function ImageSlider({
 }) {
   const images = project.images || []
   const { currentIndex, goToPrevious, goToNext, goTo } = useCarousel(images.length)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+
+  // Le focus clavier passe sur la fiche à son ouverture
+  useEffect(() => {
+    titleRef.current?.focus()
+  }, [])
+
+  // Navigation au clavier entre les images
+  useEffect(() => {
+    if (images.length < 2) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") goToPrevious()
+      if (e.key === "ArrowRight") goToNext()
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [images.length, goToPrevious, goToNext])
 
   return (
     <motion.div
@@ -26,15 +45,37 @@ export function ImageSlider({
     >
       <div className="flex items-center justify-between px-3 md:px-vp py-2 md:py-vs shrink-0">
         <div>
-          <h3 className="text-base md:text-v-lg font-semibold">{project.title}</h3>
+          <h2 ref={titleRef} tabIndex={-1} className="text-base md:text-v-lg font-semibold outline-none">{project.title}</h2>
           {project.status === "in-progress" && (
-            <span className="text-xs md:text-v-xs text-black/50">En cours</span>
+            <span className="text-xs md:text-v-xs text-black/60">En cours</span>
           )}
         </div>
-        <div className="flex items-center gap-1.5 md:gap-vs">
-          {images.length > 1 ? (
+        <div className="flex flex-wrap items-center justify-end gap-1.5 md:gap-vs">
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-1 md:py-1.5 bg-black text-white text-xs md:text-v-sm font-medium rounded-full hover:bg-black/80 transition-colors"
+            >
+              Voir le projet
+              <ExternalLink className="h-2.5 w-2.5 md:h-3 md:w-3" />
+            </a>
+          )}
+          {project.repo && (
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-1 md:py-1.5 border border-black/10 bg-white text-xs md:text-v-sm font-medium rounded-full hover:bg-black/5 transition-colors"
+            >
+              <SiGithub aria-hidden className="h-3 w-3 md:h-3.5 md:w-3.5" />
+              Code source
+            </a>
+          )}
+          {images.length > 1 && (
             <>
-              <span className="text-xs md:text-v-xs text-black/50">
+              <span className="text-xs md:text-v-xs text-black/60">
                 {currentIndex + 1} / {images.length}
               </span>
               <button
@@ -52,17 +93,7 @@ export function ImageSlider({
                 <ChevronRight className="h-3.5 w-3.5 md:h-4 md:w-4" />
               </button>
             </>
-          ) : project.link ? (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-1 md:py-1.5 bg-black text-white text-xs md:text-v-sm font-medium rounded-full hover:bg-black/80 transition-colors"
-            >
-              Voir le projet
-              <ExternalLink className="h-2.5 w-2.5 md:h-3 md:w-3" />
-            </a>
-          ) : null}
+          )}
           <button
             onClick={onClose}
             aria-label="Fermer"
@@ -73,8 +104,8 @@ export function ImageSlider({
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 px-3 md:px-vp pb-3 md:pb-vp flex flex-col overflow-hidden">
-        <div className="flex-1 min-h-0 flex items-center justify-center relative">
+      <div className="flex-1 min-h-0 px-3 md:px-vp pb-3 md:pb-vp flex flex-col overflow-y-auto md:overflow-hidden">
+        <div className="h-56 sm:h-72 shrink-0 md:h-auto md:shrink md:flex-1 md:min-h-0 flex items-center justify-center relative">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentIndex}
@@ -100,6 +131,8 @@ export function ImageSlider({
               <button
                 key={index}
                 onClick={() => goTo(index)}
+                aria-label={`Image ${index + 1} sur ${images.length}`}
+                aria-current={index === currentIndex}
                 className={`h-1.5 rounded-full transition-all ${
                   index === currentIndex
                     ? "w-4 bg-black/60"

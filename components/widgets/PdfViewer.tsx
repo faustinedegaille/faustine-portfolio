@@ -3,6 +3,7 @@
 import { X, ExternalLink } from "lucide-react"
 import type { Project } from "@/data/projects"
 import { motion } from "framer-motion"
+import { useEffect, useRef } from "react"
 import { ProjectDetailsGrid } from "./ProjectDetailsGrid"
 
 export function PdfViewer({
@@ -13,6 +14,12 @@ export function PdfViewer({
   onClose: () => void
 }) {
   const pdfUrl = project.pdf ?? ""
+  const titleRef = useRef<HTMLHeadingElement>(null)
+
+  // Le focus clavier passe sur la fiche à son ouverture
+  useEffect(() => {
+    titleRef.current?.focus()
+  }, [])
 
   return (
     <motion.div
@@ -23,9 +30,9 @@ export function PdfViewer({
     >
       <div className="flex items-center justify-between px-3 md:px-vp py-2 md:py-vs shrink-0">
         <div>
-          <h3 className="text-base md:text-v-lg font-semibold">{project.title}</h3>
+          <h2 ref={titleRef} tabIndex={-1} className="text-base md:text-v-lg font-semibold outline-none">{project.title}</h2>
           {project.status === "in-progress" && (
-            <span className="text-xs md:text-v-xs text-black/50">En cours</span>
+            <span className="text-xs md:text-v-xs text-black/60">En cours</span>
           )}
         </div>
         <div className="flex items-center gap-1.5 md:gap-vs">
@@ -40,6 +47,7 @@ export function PdfViewer({
           </a>
           <button
             onClick={onClose}
+            aria-label="Fermer"
             className="flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-full border border-black/5 bg-white/70 hover:bg-white transition-colors"
           >
             <X className="h-3.5 w-3.5 md:h-4 md:w-4" />
@@ -47,8 +55,8 @@ export function PdfViewer({
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 px-3 md:px-vp pb-3 md:pb-vp flex flex-col overflow-hidden">
-        <div className="flex-1 min-h-0 rounded-xl md:rounded-2xl overflow-hidden bg-black/5">
+      <div className="flex-1 min-h-0 px-3 md:px-vp pb-3 md:pb-vp flex flex-col overflow-y-auto md:overflow-hidden">
+        <div className="h-[60dvh] shrink-0 md:h-auto md:shrink md:flex-1 md:min-h-0 rounded-xl md:rounded-2xl overflow-hidden bg-black/5">
           <iframe
             src={pdfUrl}
             className="w-full h-full"

@@ -4,7 +4,8 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { X, ArrowUpRight } from "lucide-react"
 import { projects } from "@/data/projects"
 import type { Project } from "@/data/projects"
-import { useState } from "react"
+import { useEffect, useRef } from "react"
+import { skills, ALL_DEV_PROJECTS } from "@/data/skills"
 import { AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import { SiInstagram, SiTiktok } from "react-icons/si"
@@ -14,38 +15,76 @@ import { PdfThumbnail } from "./PdfThumbnail"
 
 export function FocusWidget({
   skill,
+  projectId,
+  onOpenProject,
+  onCloseProject,
   onClose,
-
 }: {
   skill: string
+  projectId: string | null
+  onOpenProject: (id: string) => void
+  onCloseProject: () => void
   onClose: () => void
 }) {
+  const devSkills = skills.filter((s) => s.category === "dev").map((s) => s.title)
   const filtered: Project[] = projects.filter((p) =>
-    p.tags.includes(skill)
+    skill === ALL_DEV_PROJECTS
+      ? p.tags.some((t) => devSkills.includes(t))
+      : p.tags.includes(skill)
   )
+
+  const title =
+    skill === ALL_DEV_PROJECTS
+      ? "Mes projets de développement"
+      : skill === "influence-litteraire"
+      ? "Influence littéraire"
+      : `Projets · ${skills.find((s) => s.title === skill)?.label ?? skill}`
 
   const count = filtered.length
   const cols = count === 1 ? 1 : 2
   const rows = count === 1 ? 1 : Math.ceil(count / 2)
 
-  const [selectedProject, setSelectedProject] = useState<Project | null>(
-    filtered.length === 1 ? filtered[0] : null
-  )
+  // Le projet ouvert vient de l'URL (#competence/projet).
+  // Une compétence avec un seul projet ouvre directement sa fiche.
+  const isSingle = filtered.length === 1
+  const selectedProject: Project | null =
+    filtered.find((p) => p.id === projectId) ?? (isSingle ? filtered[0] : null)
 
-  const openSlider = (project: Project) => {
-    setSelectedProject(project)
-  }
+  // Fermer la fiche d'un projet unique ramène à l'accueil (une grille d'une carte n'apporte rien)
+  const closeSlider = isSingle ? onClose : onCloseProject
 
-  const closeSlider = () => {
-    setSelectedProject(null)
-  }
+  const titleRef = useRef<HTMLDivElement>(null)
+  const lastProject = useRef<string | null>(null)
+
+  // Gestion du focus clavier : titre de la vue à l'ouverture,
+  // puis retour sur la carte du projet quand on ferme sa fiche
+  useEffect(() => {
+    if (selectedProject) {
+      lastProject.current = selectedProject.id
+      return
+    }
+    const card = lastProject.current
+      ? document.querySelector<HTMLElement>(`[data-project="${lastProject.current}"]`)
+      : null
+    ;(card ?? titleRef.current)?.focus()
+    lastProject.current = null
+  }, [selectedProject])
+
+  // Échap : ferme d'abord le projet ouvert, puis la vue focus
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return
+      if (selectedProject) closeSlider()
+      else onClose()
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [selectedProject, closeSlider, onClose])
 
   const handleProjectClick = (project: Project, e: React.MouseEvent) => {
     e.preventDefault()
-    if (project.images && project.images.length > 0) {
-      openSlider(project)
-    } else if (project.pdf) {
-      openSlider(project)
+    if ((project.images && project.images.length > 0) || project.pdf) {
+      onOpenProject(project.id)
     } else if (project.link) {
       window.open(project.link, "_blank", "noopener,noreferrer")
     }
@@ -68,8 +107,14 @@ export function FocusWidget({
       </AnimatePresence>
 
       <CardHeader className="flex items-center justify-between shrink-0 md:px-vp md:py-vg">
-        <CardTitle className="text-lg md:text-v-title">
-          {skill === "influence-litteraire" ? "Influence littéraire" : `Projets · ${skill}`}
+        <CardTitle
+          ref={titleRef}
+          tabIndex={-1}
+          role="heading"
+          aria-level={2}
+          className="text-lg md:text-v-title outline-none"
+        >
+          {title}
         </CardTitle>
 
         <button
@@ -87,11 +132,15 @@ export function FocusWidget({
           Tous les projets de développement web réalisés en entreprise présents existent également sous forme de maquettes Figma que j’ai conçues avant de les intégrer.
         </div>
       )}
-      <CardContent className={`flex-1 min-h-0 flex ${skill === "influence-litteraire" || skill === "canva" ? "overflow-y-auto items-start" : "overflow-hidden items-center justify-center"}`}>
+      <CardContent
+        tabIndex={0}
+        role="region"
+        aria-label={title}
+        className={`flex-1 min-h-0 flex ${skill === "influence-litteraire" || skill === "canva" ? "overflow-y-auto items-start" : "overflow-y-auto items-center justify-center"}`}>
         {skill === "canva" ? (
           <div className="w-full flex flex-col gap-4">
             <div className="rounded-xl border border-black/8 bg-white px-5 py-4 flex flex-col gap-2">
-              <p className="text-[11px] font-medium text-black/35 uppercase tracking-widest">Démarche & création</p>
+              <p className="text-[11px] font-medium text-black/60 uppercase tracking-widest">Démarche & création</p>
               <p className="text-sm text-black/60 leading-relaxed">
                 J'utilise Canva pour créer l'ensemble des visuels de mon compte littéraire <span className="font-medium text-black">@books_by_fau</span>. Chaque publication est pensée avec une direction artistique propre à l'univers du livre présenté — palette, typographie et mise en scène cohérentes avec le genre littéraire. Je crée trois formats récurrents : des <span className="font-medium text-black/80">moodboards aesthetics</span> qui traduisent l'ambiance d'un livre, des <span className="font-medium text-black/80">revues annotées</span> qui présentent mon avis de façon graphique, et des <span className="font-medium text-black/80">carousels d'univers</span> avec slides de présentation et posts characters. Ce travail m'a appris à construire une identité visuelle de compte, à maintenir une ligne éditoriale cohérente et à créer du storytelling visuel.
               </p>
@@ -131,7 +180,7 @@ export function FocusWidget({
             {/* Top : texte + podcast */}
             <div className="grid grid-cols-5 gap-3 shrink-0">
               <div className="col-span-3 rounded-xl border border-black/8 bg-white px-5 py-4 flex flex-col gap-2">
-                <p className="text-[11px] font-medium text-black/35 uppercase tracking-widest">Démarche & réseaux</p>
+                <p className="text-[11px] font-medium text-black/60 uppercase tracking-widest">Démarche & réseaux</p>
                 <p className="text-sm text-black/60 leading-relaxed">
                   Depuis <span className="font-medium text-black">janvier 2023</span>, je construis une présence littéraire sur Instagram et TikTok autour d'une identité visuelle forte et cohérente. J'accorde autant d'importance au visuel qu'au contenu — chaque publication est pensée pour être cohérente avec l'univers du livre présenté. Ce projet m'a appris à gérer une ligne éditoriale, à négocier avec des maisons d'édition et à développer une sensibilité entre création de contenu et storytelling visuel.
                 </p>
@@ -143,7 +192,7 @@ export function FocusWidget({
                   </div>
                   <div>
                     <p className="text-sm font-semibold leading-tight">Coin Lecture</p>
-                    <span className="text-[10px] text-black/40">Podcast</span>
+                    <span className="text-[10px] text-black/60">Podcast</span>
                   </div>
                 </div>
                 <p className="text-xs text-black/55 leading-relaxed">
@@ -154,7 +203,7 @@ export function FocusWidget({
 
             {/* Partenariats */}
             <div className="shrink-0">
-              <p className="text-[11px] font-medium text-black/35 uppercase tracking-widest mb-2.5">Partenariats annuels</p>
+              <p className="text-[11px] font-medium text-black/60 uppercase tracking-widest mb-2.5">Partenariats annuels</p>
               <div className="grid grid-cols-4 gap-2">
                 {[
                   { name: "Adonia", logo: "/projects/adonia.webp" },
@@ -186,7 +235,7 @@ export function FocusWidget({
                 <div className="flex items-center gap-1.5">
                   <div className="h-5 w-5 rounded-full bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 p-px shrink-0">
                     <div className="h-full w-full rounded-full bg-white flex items-center justify-center">
-                      <SiInstagram className="h-2.5 w-2.5" />
+                      <SiInstagram aria-hidden className="h-2.5 w-2.5" />
                     </div>
                   </div>
                   <span className="text-[11px] font-semibold">books_by_fau</span>
@@ -195,13 +244,13 @@ export function FocusWidget({
                   href="https://www.instagram.com/books_by_fau/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[10px] text-black/40 hover:text-black/70 transition-colors"
+                  className="text-[10px] text-black/60 hover:text-black/70 transition-colors"
                 >
                   Voir le profil ↗
                 </a>
               </div>
               {/* Grille 3×2 avec hauteur fixe */}
-              <div className="overflow-y-auto flex-1 min-h-0">
+              <div tabIndex={0} role="region" aria-label="Publications Instagram @books_by_fau" className="overflow-y-auto flex-1 min-h-0">
                 <div className="grid grid-cols-4 gap-px bg-black/8">
                   {[
                     "/projects/tempted%20slide%201.png",
@@ -233,7 +282,7 @@ export function FocusWidget({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1.5 text-sm font-medium hover:bg-black/5 transition-colors"
               >
-                <SiInstagram className="h-3.5 w-3.5" />
+                <SiInstagram aria-hidden className="h-3.5 w-3.5" />
                 @books_by_fau
               </a>
               <a
@@ -242,7 +291,7 @@ export function FocusWidget({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1.5 text-sm font-medium hover:bg-black/5 transition-colors"
               >
-                <SiTiktok className="h-3.5 w-3.5" />
+                <SiTiktok aria-hidden className="h-3.5 w-3.5" />
                 @books_by_fau
               </a>
             </div>
@@ -258,7 +307,7 @@ export function FocusWidget({
               ))}
             </div>
             <div className="absolute inset-0 flex items-center justify-center">
-              <p className="text-sm md:text-v-sm text-black/50 text-center px-6 font-medium">
+              <p className="text-sm md:text-v-sm text-black/60 text-center px-6 font-medium">
                 Plusieurs projets ont été réalisés avec cet outil. Ils seront disponibles ici très prochainement !
               </p>
             </div>
@@ -276,6 +325,7 @@ export function FocusWidget({
             return (
               <button
                 key={project.id}
+                data-project={project.id}
                 onClick={(e) => handleProjectClick(project, e)}
                 className={`group relative overflow-hidden rounded-xl bg-black/5 text-left w-full min-h-28 sm:min-h-36 ${count > 2 ? "h-full" : "aspect-video"}`}
               >
@@ -283,7 +333,7 @@ export function FocusWidget({
                   <div className="relative h-full w-full">
                     <Image
                       src={thumbnailSrc}
-                      alt={project.title}
+                      alt=""
                       fill
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />

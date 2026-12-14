@@ -22,7 +22,7 @@ export function SkillsWidget({
       <CardHeader className="shrink-0 md:px-vp md:py-vg">
         <div className="flex flex-col gap-0.5">
           <CardTitle className="text-xl md:text-v-title">Compétences</CardTitle>
-          <p className="text-xs md:text-v-2xs text-black/50">Cliquez sur une compétence pour voir mes projets</p>
+          <p className="text-xs md:text-v-2xs text-black/60">Cliquez sur une compétence pour voir mes projets</p>
         </div>
       </CardHeader>
 
@@ -37,6 +37,7 @@ export function SkillsWidget({
             <motion.button
               type="button"
               key={s.title}
+              data-skill={s.title}
               aria-label={`${s.label} : ${subtitle}`}
               onHoverStart={() => setActive(s.title)}
               onHoverEnd={() => setActive(null)}
@@ -49,11 +50,11 @@ export function SkillsWidget({
             >
               <div className="flex items-center gap-2 md:gap-2 min-w-0">
                 <div className="flex h-7 w-7 md:h-9 md:w-9 items-center justify-center rounded-full bg-black/5 shrink-0">
-                  <s.icon className="text-sm md:text-v-sm" />
+                  <s.icon aria-hidden className="text-sm md:text-v-sm" />
                 </div>
                 <div className="min-w-0 leading-tight">
                   <p className="text-sm md:text-v-base font-medium truncate">{s.label}</p>
-                  <p className="text-[11px] md:text-v-2xs text-black/45 truncate">{subtitle}</p>
+                  <p className="text-[11px] md:text-v-2xs text-black/60 truncate">{subtitle}</p>
                 </div>
               </div>
 
@@ -66,7 +67,7 @@ export function SkillsWidget({
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: -4 }}
                         transition={{ duration: 0.2 }}
-                        className="text-xs md:text-v-2xs font-medium text-black/50 hidden md:block whitespace-nowrap"
+                        className="text-xs md:text-v-2xs font-medium text-black/60 hidden md:block whitespace-nowrap" aria-hidden
                       >
                         Voir les projets
                       </motion.span>

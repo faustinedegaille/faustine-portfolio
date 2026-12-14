@@ -1,11 +1,11 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { Download, FolderOpen } from "lucide-react"
 
-export function ProfileWidget() {
+export function ProfileWidget({ onShowProjects }: { onShowProjects: () => void }) {
   return (
     <Card className="h-full flex flex-col rounded-3xl border-white/60 bg-white/70 backdrop-blur overflow-hidden">
       <CardHeader className="shrink-0 md:px-vp md:py-vg">
@@ -23,7 +23,7 @@ export function ProfileWidget() {
           <div className="relative min-h-30 sm:min-h-35 h-full overflow-hidden rounded-2xl md:rounded-3xl ring-1 ring-black/10">
             <Image
               src="/images/avatar.webp"
-              alt="Avatar"
+              alt="Illustration de Faustine Degaille"
               fill
               priority
               className="object-cover"
@@ -49,19 +49,32 @@ export function ProfileWidget() {
               </div>
             </div>
 
-            <div className="pt-2 md:pt-vs">
+            <div className="pt-3 md:pt-vs grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-vs">
+              <Button
+                type="button"
+                size="default"
+                data-skill="projets"
+                onClick={onShowProjects}
+                className="h-11 md:h-[5vh] md:min-h-11 w-full rounded-full text-base md:text-v-base font-semibold gap-2 border-0 shadow-none"
+              >
+                <FolderOpen aria-hidden className="size-4 md:size-5" />
+                Mes projets
+              </Button>
               <Button
                 asChild
+                variant="outline"
                 size="default"
-                className="h-8 md:h-[3.2vh] w-full rounded-full text-sm md:text-v-sm border-0 shadow-none"
+                className="h-11 md:h-[5vh] md:min-h-11 w-full rounded-full text-base md:text-v-base font-semibold gap-2 shadow-none"
               >
-                <Link
+                {/* Lien <a> simple : next/link tenterait de précharger le PDF comme une page */}
+                <a
                   href="/projects/CV-developpeuse.pdf"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Télécharger le CV
-                </Link>
+                  <Download aria-hidden className="size-4 md:size-5" />
+                  Mon CV
+                </a>
               </Button>
             </div>
           </div>
